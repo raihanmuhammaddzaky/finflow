@@ -1,71 +1,91 @@
 import React from 'react';
 import Link from 'next/link';
-import { Wallet, LogIn, Mail, Lock } from 'lucide-react';
+import { ShieldCheck, Eye } from 'lucide-react';
 
 export default function LoginPage() {
     return (
-        <main className="flex items-center justify-center md:h-screen bg-[#F8F9FA] px-4 font-sans py-12 md:py-0">
-            <div className="relative mx-auto flex w-full max-w-[400px] flex-col space-y-2.5 p-4 md:-mt-32">
+        <main className="flex items-center justify-center min-h-screen bg-[#F8F9FA] px-4 font-sans py-12 md:py-0">
+            <div className="relative mx-auto flex w-full max-w-[400px] flex-col bg-white rounded-[2.5rem] p-8 md:p-10 shadow-2xl shadow-brand-primary/10 overflow-hidden min-h-[700px]">
                 
-                {/* Header Logo */}
-                <div className="flex h-20 w-full items-end rounded-xl bg-brand-primary p-4 md:h-36 shadow-lg shadow-brand-primary/20">
-                    <div className="w-32 text-white md:w-36 flex items-center gap-2">
-                        <Wallet size={36} strokeWidth={2.5} />
-                        <span className="font-bold text-2xl tracking-tight drop-shadow-sm">UangKita</span>
+                {/* Decorative Elements */}
+                <div className="absolute top-16 left-12 w-3 h-3 bg-brand-secondary rounded-full opacity-60"></div>
+                <div className="absolute top-24 right-16 w-4 h-4 bg-brand-primary rounded-full opacity-20"></div>
+                <div className="absolute top-32 left-24 w-2 h-2 bg-brand-accent rounded-full opacity-50"></div>
+
+                {/* Header Icon */}
+                <div className="mt-10 mb-8 flex justify-center w-full z-10">
+                    <div className="relative flex items-center justify-center w-20 h-20 bg-white border-2 border-brand-primary rounded-[1.5rem] shadow-sm rotate-3 hover:rotate-0 transition-transform">
+                        <ShieldCheck size={40} strokeWidth={2} className="text-brand-primary" />
                     </div>
                 </div>
                 
-                {/* Form Card */}
-                <form className="flex-1 rounded-2xl bg-white px-6 pb-6 pt-8 shadow-sm border border-brand-accent/20">
-                    <h1 className="mb-6 text-2xl font-bold text-slate-900 text-center tracking-tight">
-                        Silakan Masuk
+                {/* Titles */}
+                <div className="text-center mb-10 z-10">
+                    <h1 className="text-2xl font-bold text-slate-800 mb-2">
+                        Welcome to UangKita!
                     </h1>
-                    <div className="w-full">
-                        <div>
-                            <label className="mb-2 block text-xs font-semibold text-slate-500 uppercase tracking-wider" htmlFor="email">
-                                Alamat Email
+                    <p className="text-sm text-slate-500 font-medium tracking-wide">
+                        Keep your data safe!
+                    </p>
+                </div>
+                
+                {/* Form */}
+                <form className="flex-1 flex flex-col w-full z-10">
+                    <div className="space-y-4 mb-8">
+                        {/* Email Input */}
+                        <div className="w-full bg-slate-50 rounded-2xl px-5 py-3 border-2 border-transparent focus-within:border-brand-primary/40 focus-within:bg-white transition-all cursor-text">
+                            <label className="block text-[10px] text-slate-400 font-bold tracking-wide mb-0.5" htmlFor="email">
+                                Email
                             </label>
-                            <div className="relative">
-                                <input
-                                    className="peer block w-full rounded-xl border border-brand-accent/30 py-[10px] pl-10 text-sm outline-2 placeholder:text-slate-400 focus:border-brand-primary focus:ring-brand-primary/20 transition-all bg-slate-50 focus:bg-white"
-                                    id="email"
-                                    type="email"
-                                    name="email"
-                                    placeholder="nama@email.com"
-                                    required
-                                />
-                                <Mail className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-400 peer-focus:text-brand-primary" />
-                            </div>
+                            <input
+                                className="w-full bg-transparent outline-none text-slate-800 text-sm font-semibold placeholder:text-slate-300"
+                                id="email"
+                                type="email"
+                                name="email"
+                                placeholder="nama@email.com"
+                                required
+                            />
                         </div>
-                        <div className="mt-5">
-                            <label className="mb-2 block text-xs font-semibold text-slate-500 uppercase tracking-wider" htmlFor="password">
-                                Kata Sandi
-                            </label>
-                            <div className="relative">
+
+                        {/* Password Input */}
+                        <div className="w-full bg-slate-50 rounded-2xl px-5 py-3 border-2 border-transparent focus-within:border-brand-primary/40 focus-within:bg-white transition-all flex items-center justify-between cursor-text">
+                            <div className="w-full">
+                                <label className="block text-[10px] text-slate-400 font-bold tracking-wide mb-0.5" htmlFor="password">
+                                    Password
+                                </label>
                                 <input
-                                    className="peer block w-full rounded-xl border border-brand-accent/30 py-[10px] pl-10 text-sm outline-2 placeholder:text-slate-400 focus:border-brand-primary focus:ring-brand-primary/20 transition-all bg-slate-50 focus:bg-white"
+                                    className="w-full bg-transparent outline-none text-slate-800 text-sm font-bold tracking-widest placeholder:text-slate-300 placeholder:tracking-widest"
                                     id="password"
                                     type="password"
                                     name="password"
-                                    placeholder="Masukkan kata sandi minimal 6 karakter"
+                                    placeholder="••••••••••••"
                                     required
                                     minLength={6}
                                 />
-                                <Lock className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-400 peer-focus:text-brand-primary" />
                             </div>
+                            <button type="button" className="text-slate-400 hover:text-brand-primary transition-colors p-1 flex-shrink-0">
+                                <Eye size={20} strokeWidth={2.5} />
+                            </button>
                         </div>
                     </div>
                     
                     {/* Login Button */}
-                    <button className="mt-8 w-full flex items-center justify-center gap-2 bg-brand-primary text-white py-3.5 rounded-xl font-semibold hover:bg-brand-primary/90 transition-all shadow-md shadow-brand-primary/20">
-                        Masuk Ke Akun <LogIn size={20} />
+                    <button className="w-full flex items-center justify-center bg-brand-primary text-white py-4 rounded-2xl font-bold text-sm hover:bg-brand-primary/90 transition-all shadow-md shadow-brand-primary/30">
+                        Login
                     </button>
+
+                    {/* Forgot Password */}
+                    <div className="mt-6 text-center">
+                        <Link href="#" className="text-brand-primary text-sm font-bold hover:text-slate-800 transition-colors">
+                            Forgot password?
+                        </Link>
+                    </div>
                     
-                    {/* Link to Register */}
-                    <div className="mt-6 text-center text-sm font-medium text-slate-500">
-                        Belum punya akun?{' '}
-                        <Link href="/register" className="text-brand-primary hover:text-slate-900 transition-colors font-semibold">
-                            Daftar di sini
+                    {/* Footer Register Link */}
+                    <div className="mt-auto pt-8 pb-4 text-center text-sm font-medium text-slate-500">
+                        Don't have an account?{' '}
+                        <Link href="/register" className="text-brand-primary hover:text-slate-900 transition-colors font-bold">
+                            Register!
                         </Link>
                     </div>
                 </form>
