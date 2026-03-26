@@ -6,6 +6,10 @@
 }
 
 @theme inline {
+  --color-brand-primary: #81A6C6;
+  --color-brand-secondary: #AACDDC;
+  --color-brand-tertiary: #F3E3D0;
+  --color-brand-accent: #D2C4B4;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
